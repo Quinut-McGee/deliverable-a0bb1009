@@ -1,0 +1,62 @@
+# =============================================================================
+# Standard Cargo.toml for NEAR Smart Contracts
+# =============================================================================
+# Instructions:
+#   1. Replace "my-near-contract" with your contract name (use kebab-case).
+#   2. Add any additional dependencies your contract requires.
+#   3. Build with: cargo near build
+#   4. The compiled WASM will be at: target/near/<contract-name>.wasm
+# =============================================================================
+
+[package]
+name = "my-near-contract"
+version = "1.0.0"
+edition = "2021"
+authors = ["Your Name <your@email.com>"]
+description = "A NEAR Protocol smart contract"
+license = "MIT OR Apache-2.0"
+
+# Compile as a C-compatible dynamic library (required for WASM target)
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# =============================================================================
+# Dependencies
+# =============================================================================
+
+[dependencies]
+# NEAR SDK v5.x — the core dependency for all NEAR smart contracts
+near-sdk = "5.6.0"
+
+# Uncomment if you need JSON serialization for cross-contract call arguments
+# serde_json = "1.0"
+
+# Uncomment if you are building an FT or NFT using the standard implementations
+# near-contract-standards = "5.6.0"
+
+# =============================================================================
+# Dev Dependencies (for unit tests)
+# =============================================================================
+
+[dev-dependencies]
+near-sdk = { version = "5.6.0", features = ["unit-testing"] }
+
+# =============================================================================
+# Release Profile — Optimized for WASM deployment
+# =============================================================================
+# These settings minimize the compiled WASM size and ensure safety:
+#   - codegen-units = 1  : Better optimization (single codegen unit)
+#   - opt-level = "z"    : Optimize for smallest binary size
+#   - lto = true         : Link-time optimization across all crates
+#   - debug = false      : Strip debug info to reduce size
+#   - panic = "abort"    : Abort on panic (no unwinding in WASM)
+#   - overflow-checks    : Catch integer overflow in release builds
+# =============================================================================
+
+[profile.release]
+codegen-units = 1
+opt-level = "z"
+lto = true
+debug = false
+panic = "abort"
+overflow-checks = true
